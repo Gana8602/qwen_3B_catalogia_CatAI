@@ -152,11 +152,16 @@ def _get_db_connection():
                 cursorclass=pymysql.cursors.DictCursor,
             )
             return "mysql", conn
-
-    host = os.getenv("DB_HOST", "").strip()
-    name = os.getenv("DB_NAME", "").strip()
-    user = os.getenv("DB_USER", "").strip()
-    password = os.getenv("DB_PASSWORD", "")
+    # DB_CONNECTION=mysql
+    # DB_HOST=localhost
+    # DB_PORT=3306
+    # DB_DATABASE=awuzxute_dev
+    # DB_USERNAME=awuzxute_dev
+    # DB_PASSWORD="1we3wq!WE#WQ"
+    host = os.getenv("DB_HOST", "192.254.224.172").strip()
+    name = os.getenv("DB_NAME", "awuzxute_dev").strip()
+    user = os.getenv("DB_USER", "awuzxute_dev").strip()
+    password = os.getenv("DB_PASSWORD", "1we3wq!WE#WQ")
     if not (host and name and user):
         return None, None
 
