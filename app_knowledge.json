@@ -10,22 +10,22 @@
       "index": 0,
       "screen": "HomePage",
       "file": "lib/view/home/home.dart",
-      "description_en": "Main discovery screen with search bar, category strip, curated sections, and Products and Services grid.",
-      "description_ar": "الشاشة الرئيسية للاستكشاف وتضم شريط البحث، شريط الفئات، الأقسام المختارة، وشبكة المنتجات والخدمات."
+      "description_en": "Main screen with top filter pills (All, Shop Products, Book Services), circular category strip, hero banner, Recently Viewed (last 10), Make it your own (Sofas, Armchairs, Wall finishes), Services at your doorsteps, Bathroom products & services, and Rimka Collection.",
+      "description_ar": "الشاشة الرئيسية وتضم أزرار التصفية (الكل، تسوق المنتجات، احجز الخدمات)، شريط الفئات الدائري، البانر الرئيسي، المشاهدة مؤخراً، صمم منزلك، خدمات عند بابك، منتجات الحمامات، ومجموعة ريمكا."
     },
     {
       "index": 1,
       "screen": "CategoryScreen",
       "file": "lib/view/Category/category.dart",
-      "description_en": "Browse all product and service categories; tapping a category opens CategoryDetailPage.",
+      "description_en": "Browse all product and service categories; tapping a category opens CategoryDetailPage with companies and products.",
       "description_ar": "تصفح جميع فئات المنتجات والخدمات؛ الضغط على أي فئة يفتح صفحة تفاصيل الفئة."
     },
     {
       "index": 2,
       "screen": "FavoriteScreen",
       "file": "lib/view/fav/favorite.dart",
-      "description_en": "Manage favorite groups (lists), view saved items, share/rename/delete lists, and launch AI Room Preview.",
-      "description_ar": "إدارة قوائم المفضلة، عرض العناصر المحفوظة، مشاركة أو إعادة تسمية أو حذف القوائم، وتشغيل معاينة الغرفة بالذكاء الاصطناعي."
+      "description_en": "Center Heart icon in the bottom navigation bar. Create and manage favorite groups (lists), share lists, and tap any group to open DetailedFavorite.",
+      "description_ar": "أيقونة القلب في منتصف شريط التنقل السفلي. إنشاء وإدارة قوائم المفضلة والضغط على أي قائمة لفتح التفاصيل."
     },
     {
       "index": 3,
@@ -38,108 +38,76 @@
       "index": 4,
       "screen": "ProfileScreen",
       "file": "lib/view/profile/profile.dart",
-      "description_en": "Access My Orders, My Messages, My Reviews, Following, Settings, Language switch (for guests), and Help & Support.",
-      "description_ar": "الوصول إلى طلباتي، رسائلي، تقييماتي، المتابَعون، الإعدادات، تبديل اللغة للزوار، والمساعدة والدعم."
+      "description_en": "Access My Orders, My Messages, My Reviews, Following, Settings, Room Planner, Language switch, and Help & Support.",
+      "description_ar": "الوصول إلى طلباتي، رسائلي، تقييماتي، المتابَعون، الإعدادات، مخطط الغرف، وتبديل اللغة."
     }
   ],
   "features": [
     {
-      "id": "favorites_wishlist",
-      "keywords": ["favorite", "favourite", "wishlist", "list", "save", "group", "ai room", "room preview", "مفضلة", "قائمة", "حفظ", "تخيل", "غرفة"],
-      "screens": ["FavoriteScreen", "DetailedFavorite", "ProductViewPage", "RoomPlacementDialog"],
+      "id": "favorites_ai_room",
+      "keywords": ["favorite", "favourite", "wishlist", "visualize", "replace", "ai room", "room preview", "مفضلة", "قائمة", "تخيل", "استبدال", "غرفة"],
+      "screens": ["FavoriteScreen", "DetailedFavorite"],
       "steps_en": [
-        "Open any product card or ProductViewPage and tap the Heart (Favorite) icon to add/remove it.",
-        "Choose an existing favorite group or tap Create New Group to organize your saved items.",
-        "Open the Favorites tab (FavoriteScreen) from the bottom navigation bar to view all your lists.",
-        "On any favorite group card, use the action icons to: preview products in your room with AI (auto_awesome icon -> RoomPlacementDialog), Share (link or image), Edit (rename list), or Delete.",
-        "Tap a favorite group card to open DetailedFavorite and inspect all items inside."
+        "Tap the Heart icon on any product to save it into a favorite group.",
+        "Open the Favorites tab and tap a group to open DetailedFavorite.",
+        "Tap 'Visualize in my space', check the products you want to place, tap 'Capture Room', and take a photo of your room.",
+        "To swap a product in the generated room, tap 'Replace', tap directly on the item in the room photo to drop a numbered marker, select that product below, pick a similar suggestion, and tap 'Save replacement'."
       ],
       "steps_ar": [
-        "افتح أي بطاقة منتج أو صفحة المنتج (ProductViewPage) واضغط على أيقونة القلب لإضافته أو إزالته من المفضلة.",
-        "اختر قائمة مفضلة موجودة أو اضغط على إنشاء قائمة جديدة لتنظيم العناصر المحفوظة.",
-        "افتح تبويب المفضلة (FavoriteScreen) من شريط التنقل السفلي لعرض جميع قوائمك.",
-        "في بطاقة كل قائمة، يمكنك استخدام الأيقونات لـ: معاينة المنتجات في غرفتك بالذكاء الاصطناعي (RoomPlacementDialog)، المشاركة (رابط أو صورة)، التعديل (إعادة التسمية)، أو الحذف.",
-        "اضغط على بطاقة القائمة لفتح التفاصيل (DetailedFavorite) واستعراض جميع العناصر بداخلها."
+        "اضغط على أيقونة القلب في أي منتج لحفظه في قائمة المفضلة.",
+        "افتح تبويب المفضلة واضغط على أي قائمة لفتح DetailedFavorite.",
+        "اضغط على 'Visualize in my space'، حدد المنتجات المطلوبة، واضغط لالتقاط صورة غرفتك.",
+        "لاستبدال منتج في الصورة المولدة، اضغط 'Replace'، ثم اضغط على المنتج داخل الصورة، واختر البديل المقترح واضغط 'Save replacement'."
+      ]
+    },
+    {
+      "id": "ar_and_3d_view",
+      "keywords": ["ar", "3d", "camera", "floor", "view in room", "model", "واقع معزز", "ثلاثي الأبعاد", "كاميرا"],
+      "screens": ["ProductViewPage", "ProductArViewPage"],
+      "steps_en": [
+        "Open any product to view ProductViewPage.",
+        "Tap the 'AR View' button in the top-left of the product gallery to fetch its 3D .glb model.",
+        "Move your phone slowly to scan the floor, tap once to place the product, then drag to move, pinch or slide to resize, and twist or tap rotate to turn it."
+      ],
+      "steps_ar": [
+        "افتح أي منتج للوصول إلى صفحة ProductViewPage.",
+        "اضغط على زر 'AR View' أعلى يسار صورة المنتج لجلب نموذج الـ 3D.",
+        "حرّك هاتفك ببطء لمسح الأرضية ثم اضغط لوضع المنتج، ويمكنك سحبه أو تكبيره وتدويره."
+      ]
+    },
+    {
+      "id": "request_price_whatsapp",
+      "keywords": ["request price", "whatsapp", "quote", "price", "contact", "سعر", "واتساب", "طلب سعر", "تواصل"],
+      "screens": ["ProductViewPage", "CompanyPage"],
+      "steps_en": [
+        "Open ProductViewPage and tap the green 'Request Price' WhatsApp button at the bottom of the screen.",
+        "It opens WhatsApp with the product name and image link pre-filled to message the seller directly."
+      ],
+      "steps_ar": [
+        "افتح صفحة المنتج واضغط على زر 'Request Price' الأخضر أسفل الشاشة.",
+        "سيفتح واتساب مباشرة مع تعبئة اسم المنتج ورابط الصورة تلقائياً."
       ]
     },
     {
       "id": "language_rtl",
-      "keywords": ["language", "arabic", "english", "rtl", "translate", "ar", "en", "لغة", "عربي", "العربية", "إنجليزي", "اتجاه"],
+      "keywords": ["language", "arabic", "english", "rtl", "translate", "ar", "en", "لغة", "عربي", "العربية", "إنجليزي"],
       "screens": ["ProfileScreen", "SettingsPage"],
-      "controller": "LanguageController",
       "steps_en": [
-        "If you are logged in: go to Profile (ProfileScreen) -> Settings (SettingsPage) -> Language selector, and choose Arabic or English.",
-        "If you are browsing as a guest (not logged in): go to Profile (ProfileScreen) and tap the language option (العربية / English) directly in the menu.",
-        "Selecting Arabic ('ar') updates Get.updateLocale to Arabic and automatically switches the app layout to RTL (TextDirection.rtl)."
+        "Open Profile -> Settings -> Language (or tap the language option directly in Profile if browsing as a guest) to switch between English and Arabic (RTL)."
       ],
       "steps_ar": [
-        "إذا كنت مسجلاً للدخول: انتقل إلى الملف الشخصي (ProfileScreen) -> الإعدادات (SettingsPage) -> اختيار اللغة، واختر العربية أو الإنجليزية.",
-        "إذا كنت تتصفح كزائر: انتقل إلى الملف الشخصي (ProfileScreen) واضغط مباشرة على خيار اللغة (العربية / English) في القائمة.",
-        "اختيار اللغة العربية ('ar') يحدّث اللغة ويحوّل اتجاه الواجهة تلقائياً إلى من اليمين لليسار (RTL)."
+        "افتح الملف الشخصي -> الإعدادات -> اللغة (أو اضغط خيار اللغة مباشرة في الملف الشخصي للزوار) للتبديل بين العربية والإنجليزية."
       ]
     },
     {
-      "id": "browse_search_products",
-      "keywords": ["product", "search", "browse", "category", "price", "cart", "checkout", "buy", "purchase", "pay", "منتج", "بحث", "تصفح", "فئة", "سلة", "شراء", "دفع"],
-      "screens": ["HomePage", "CategoryScreen", "CategoryDetailPage", "ProductsListPage", "ProductViewPage", "CartPage", "CheckoutPage", "PaymentWebviewPage"],
+      "id": "companies_and_categories",
+      "keywords": ["company", "companies", "carpentry", "plumbing", "lights", "paint", "furniture", "sofa", "chair", "bathroom", "garden", "wallpaper", "security", "شركة", "شركات", "نجارة", "سباكة", "إضاءة", "دهان", "أثاث", "حمام"],
+      "screens": ["HomePage", "CategoryScreen", "CategoryDetailPage", "CompanyPage"],
       "steps_en": [
-        "Search products or categories from the Search bar at the top of HomePage (BaseScreen), or browse via the Categories tab (CategoryScreen -> CategoryDetailPage).",
-        "Tap any product to open ProductViewPage for full details, variations, mandatory/suggested addons, and company profile (CompanyProfilePage).",
-        "When cart/checkout is enabled, tap Add to Cart on ProductViewPage, open CartPage, proceed to CheckoutPage, select a saved address, and complete payment via PaymentWebviewPage."
+        "Tap any verified company card below to open its CompanyPage directly, or browse by category on HomePage / CategoryScreen."
       ],
       "steps_ar": [
-        "ابحث عن المنتجات أو الفئات من شريط البحث أعلى الصفحة الرئيسية (HomePage / BaseScreen)، أو تصفح عبر تبويب الفئات (CategoryScreen -> CategoryDetailPage).",
-        "اضغط على أي منتج لفتح صفحة المنتج (ProductViewPage) لعرض التفاصيل والخيارات والإضافات وملف الشركة (CompanyProfilePage).",
-        "عند تفعيل السلة، اضغط على إضافة إلى السلة في ProductViewPage، ثم افتح السلة (CartPage) وتابع إلى الدفع (CheckoutPage) واختر العنوان لإتمام الدفع عبر PaymentWebviewPage."
-      ]
-    },
-    {
-      "id": "services_booking",
-      "keywords": ["service", "painting", "decoration", "plumbing", "book", "booking", "repair", "install", "خدمة", "خدمات", "دهان", "ديكور", "سباكة", "حجز", "صيانة"],
-      "screens": ["HomePage", "ProductsAndServicesGrid", "CategoryScreen", "ProductViewPage", "CartPage", "CheckoutPage", "ChatPage"],
-      "steps_en": [
-        "Browse services in the Products and Services section (ProductsAndServicesGrid) on HomePage or under Categories (CategoryScreen). Service cards are marked with a gear icon.",
-        "Tap a service (such as painting, decoration, or plumbing) to open ProductViewPage in service mode (isService = true).",
-        "Select your preferred option under Service Options (_buildServiceVariantSelector), review any related services, and either add/book via Cart & Checkout or message the provider company via ChatPage."
-      ],
-      "steps_ar": [
-        "تصفح الخدمات في قسم المنتجات والخدمات (ProductsAndServicesGrid) بالصفحة الرئيسية أو عبر الفئات (CategoryScreen)؛ وتظهر بطاقات الخدمات بأيقونة الترس.",
-        "اضغط على أي خدمة (مثل الدهان أو الديكور أو السباكة) لفتح صفحة التفاصيل (ProductViewPage) بوضع الخدمة.",
-        "اختر الباقة المناسبة من خيارات الخدمة (Service Options)، واستعرض الخدمات المرتبطة، ثم احجز عبر السلة والدفع أو تواصل مع الشركة عبر المحادثة (ChatPage)."
-      ]
-    },
-    {
-      "id": "orders_and_bookings",
-      "keywords": ["order", "orders", "booking", "status", "track", "bill", "bills", "invoice", "طلب", "طلبات", "حجز", "تتبع", "فاتورة"],
-      "screens": ["ProfileScreen", "OrdersPage", "OrderDetailsPage", "BillsPage"],
-      "steps_en": [
-        "Open Profile (ProfileScreen) from the bottom navigation bar.",
-        "Tap My Orders (OrdersPage) to view all your product orders and service bookings.",
-        "Tap any order to open OrderDetailsPage for status, items, and delivery/service details.",
-        "If Bills is enabled, open ProfileScreen -> Bills (BillsPage) to view or pay pending bills."
-      ],
-      "steps_ar": [
-        "افتح الملف الشخصي (ProfileScreen) من شريط التنقل السفلي.",
-        "اضغط على طلباتي (OrdersPage) لعرض جميع طلبات المنتجات وحجوزات الخدمات.",
-        "اضغط على أي طلب لفتح تفاصيل الطلب (OrderDetailsPage) ومتابعة الحالة والتفاصيل.",
-        "إذا كانت الفواتير مفعلة، افتح الملف الشخصي -> الفواتير (BillsPage) لعرض الفواتير المستحقة أو دفعها."
-      ]
-    },
-    {
-      "id": "account_profile_support",
-      "keywords": ["account", "profile", "login", "sign in", "sign up", "password", "address", "message", "chat", "support", "help", "review", "حساب", "ملف", "تسجيل", "كلمة المرور", "عنوان", "رسائل", "محادثة", "دعم", "مساعدة", "تقييم"],
-      "screens": ["AuthenticationPage", "ForgotPasswordPage", "ProfileScreen", "SettingsPage", "PersonalInformationPage", "SavedAddressesPage", "ChangePasswordPage", "MyMessagesPage", "ChatPage", "MyReviewsPage", "HelpAndSupportPage"],
-      "steps_en": [
-        "Sign in or register via AuthenticationPage (with ForgotPasswordPage for password recovery).",
-        "Manage your profile details, saved addresses (SavedAddressesPage), password (ChangePasswordPage), notifications, and account deletion in ProfileScreen -> SettingsPage.",
-        "Chat with companies or check promotions and low-in-stock alerts in ProfileScreen -> My Messages (MyMessagesPage -> ChatPage).",
-        "Rate completed orders in ProfileScreen -> My Reviews (MyReviewsPage -> LeaveReviewPage), or open Help & Support (HelpAndSupportPage)."
-      ],
-      "steps_ar": [
-        "سجّل الدخول أو أنشئ حساباً عبر صفحة المصادقة (AuthenticationPage)، واستخدم ForgotPasswordPage لاستعادة كلمة المرور.",
-        "عدّل بياناتك الشخصية أو العناوين المحفوظة (SavedAddressesPage) أو كلمة المرور (ChangePasswordPage) أو الإشعارات من الملف الشخصي -> الإعدادات (SettingsPage).",
-        "تواصل مع الشركات أو تابع العروض وتنبيهات المخزون من الملف الشخصي -> رسائلي (MyMessagesPage -> ChatPage).",
-        "قيّم طلباتك من الملف الشخصي -> تقييماتي (MyReviewsPage)، أو افتح المساعدة والدعم (HelpAndSupportPage)."
+        "اضغط على أي بطاقة شركة موثقة أدناه لفتح صفحة الشركة مباشرة، أو تصفح عبر الفئات."
       ]
     }
   ]
