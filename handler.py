@@ -296,17 +296,36 @@ def fetch_live_catalog_context(
         and bool(matched_companies)
     )
 
+    returned_products = [] if wants_company_only else matched_products[:4]
+
+    # Build clean context for the LLM prompt WITHOUT raw image/logo URLs or IDs
+    # so the model never prints raw markdown image links in its text reply.
     parts: list[str] = []
     if matched_companies:
+        prompt_companies = [
+            {
+                "name": c["name"],
+                "category": c.get("category", ""),
+            }
+            for c in matched_companies[:6]
+        ]
         parts.append(
             "Verified Matching Companies:\n"
-            + json.dumps(matched_companies[:6], ensure_ascii=False)
+            + json.dumps(prompt_companies, ensure_ascii=False)
         )
-    returned_products = [] if wants_company_only else matched_products[:4]
     if returned_products:
+        prompt_products = [
+            {
+                "name": p["name"],
+                "price": f"QAR {p['price']}" if p.get("price") else "Request price",
+                "company_name": p.get("company_name", ""),
+                "type": p.get("type", "product"),
+            }
+            for p in returned_products
+        ]
         parts.append(
             "Verified Matching Products/Services:\n"
-            + json.dumps(returned_products, ensure_ascii=False)
+            + json.dumps(prompt_products, ensure_ascii=False)
         )
 
     return "\n\n".join(parts), matched_companies[:6], returned_products
@@ -364,16 +383,18 @@ def build_messages(
     """Constructs Qwen chat messages grounded with live Catalogia data."""
     if language == "ar":
         lang_instruction = (
-            "Respond naturally in clear, helpful Arabic. "
+            "Respond naturally in clear, concise Arabic plain text (no markdown syntax like ** or ![]()). "
             "When verified companies or products are provided in Live Catalog Context, "
-            "name them directly and tell the user they can tap the cards below to open the company or product page."
+            "list their names briefly and tell the user they can tap the cards below to open the company or product page. "
+            "NEVER output URLs, image links, or logo paths."
         )
     else:
         lang_instruction = (
-            "Respond in clear, concise, helpful English. "
+            "Respond in clear, concise, helpful English plain text (no markdown syntax like ** or ![]()). "
             "When verified companies or products are provided in Live Catalog Context, "
-            "name them directly and let the user know they can tap the cards below to open the company or product page. "
-            "Do NOT tell the user to manually search if verified companies/products are already found."
+            "name them directly and tell the user to tap any card below to open its page. "
+            "Do NOT tell the user to manually search if verified companies/products are already found. "
+            "NEVER output raw URLs, image links, markdown images, or logo lines."
         )
 
     system_prompt = (
@@ -399,6 +420,21 @@ def build_messages(
 
     messages.append({"role": "user", "content": message})
     return messages
+
+
+def _clean_reply_text(reply: str) -> str:
+    """Removes raw markdown image syntax, logo URL lines, and bold markers."""
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", reply)
+    text = re.sub(r"\[([^\]]+)\]\(https?://[^)]+\)", r"\1", text)
+    text = re.sub(r"https?://\S+", "", text)
+    lines: list[str] = []
+    for line in text.splitlines():
+        if re.match(r"^\s*[-*]?\s*(logo|image|photo|url)\s*:\s*$", line, re.I):
+            continue
+        lines.append(line.replace("**", "").rstrip())
+    cleaned = "\n".join(lines)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
 
 
 def handler(job: dict[str, Any]) -> dict[str, Any]:
@@ -446,6 +482,7 @@ def handler(job: dict[str, Any]) -> dict[str, Any]:
 
     output_ids = generated_ids[0][inputs["input_ids"].shape[1] :]
     reply = tokenizer.decode(output_ids, skip_special_tokens=True).strip()
+    reply = _clean_reply_text(reply)
 
     return {
         "reply": reply,
